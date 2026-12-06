@@ -1,0 +1,292 @@
+<title>PhysioActive Competitor Review</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Figtree:wght@400..800&display=swap">
+<style>
+/* Layout: charcoal masthead band with orange rule, then a single reading column with wide tables/figures; brand palette from Nur's PhysioActive theme swatch */
+:root{
+  --bg:#ffffff; --surface:#fff8f1; --surface-2:#fff2e3; --navy:#191919; --navy-deep:#111111; --navy-tint:#f3f3f3;
+  --teal:#ec612a; --teal-hover:#f48643; --teal-bright:#fe7b31; --on-teal-container:#b8471a; --accent-text:#b8471a;
+  --green:#2a8a1c; --green-wash:#e9f6e6; --amber:#8f6400; --amber-wash:#fdf3dc; --red:#b3261e; --red-wash:#fbe9e8;
+  --fg:#191919; --fg-2:#524e4c; --line:#e7e7e7; --line-strong:#999999; --on-navy:#ffffff;
+  --font-head:'Figtree',system-ui,sans-serif; --font-body:'Atkinson Hyperlegible',system-ui,sans-serif;
+  --r-sm:.375rem; --r:.625rem; --r-lg:.875rem;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111111; --surface:#191919; --surface-2:#242424; --navy:#1d1d1d; --navy-deep:#111111; --navy-tint:#242424;
+  --teal:#fe7b31; --teal-hover:#f48643; --teal-bright:#f48643; --on-teal-container:#f9a774; --accent-text:#f9a774;
+  --green:#5cc84a; --green-wash:#17301a; --amber:#e0b24a; --amber-wash:#33290f; --red:#ef8a82; --red-wash:#3a1b19;
+  --fg:#f3f3f3; --fg-2:#c5c5c5; --line:#323232; --line-strong:#61605f; --on-navy:#ffffff; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111111; --surface:#191919; --surface-2:#242424; --navy:#1d1d1d; --navy-deep:#111111; --navy-tint:#242424;
+  --teal:#fe7b31; --teal-hover:#f48643; --teal-bright:#f48643; --on-teal-container:#f9a774; --accent-text:#f9a774;
+  --green:#5cc84a; --green-wash:#17301a; --amber:#e0b24a; --amber-wash:#33290f; --red:#ef8a82; --red-wash:#3a1b19;
+  --fg:#f3f3f3; --fg-2:#c5c5c5; --line:#323232; --line-strong:#61605f; --on-navy:#ffffff; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:1.0625rem;line-height:1.6}
+.wrap{max-width:60rem;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--font-head);line-height:1.2;text-wrap:balance;margin:0}
+h2{font-size:1.65rem;color:var(--fg);font-weight:750}
+:root[data-theme="dark"] h2{color:var(--teal-bright)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) h2{color:var(--teal-bright)}}
+h3{font-size:1.15rem;font-weight:700}
+p{margin:0;max-width:68ch}
+.eyebrow{font-family:var(--font-head);font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-text)}
+a{color:var(--accent-text)}
+a:focus-visible{outline:2px solid var(--teal-bright);outline-offset:2px}
+
+.mast{background:#191919;color:var(--on-navy);border-top:6px solid var(--teal);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+.mast .wrap{padding-block:2.75rem 2.25rem;display:grid;gap:1rem}
+.mast .eyebrow{color:#f48643}
+.mast h1{font-size:clamp(1.9rem,4.5vw,2.75rem);font-weight:800}
+.mast p{color:#e7e7e7;font-size:1.1rem}
+.meta{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;font-size:.9rem;color:#e7e7e7}
+.meta span{white-space:nowrap}
+
+main .wrap{display:grid;gap:3.25rem;padding-block:2.5rem 4rem}
+section{display:grid;gap:1.1rem}
+.lead{font-size:1.1rem;color:var(--fg-2)}
+
+.moves{list-style:none;margin:0;padding:0;display:grid;gap:.75rem;counter-reset:m}
+.moves li{counter-increment:m;display:grid;grid-template-columns:2.25rem 1fr;gap:.85rem;align-items:start;padding:1rem 1.1rem;border:1px solid var(--line);border-radius:var(--r);background:var(--bg)}
+.moves li::before{content:counter(m);font-family:var(--font-head);font-weight:800;font-size:1.05rem;width:2.25rem;height:2.25rem;border-radius:50%;display:grid;place-items:center;background:var(--teal);color:#fff}
+.moves b{font-family:var(--font-head);display:block;margin-bottom:.15rem}
+.moves span{color:var(--fg-2)}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r)}
+table{border-collapse:collapse;width:100%;min-width:52rem;font-size:.92rem}
+th,td{text-align:left;vertical-align:top;padding:.7rem .8rem;border-bottom:1px solid var(--line)}
+thead th{background:var(--navy-tint);font-family:var(--font-head);font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;color:var(--fg-2)}
+tbody th{font-family:var(--font-head);font-weight:700;white-space:nowrap}
+tbody th small{display:block;font-weight:400;color:var(--fg-2);font-family:var(--font-body)}
+tr.pa td,tr.pa th{background:var(--surface-2)}
+tr:last-child td,tr:last-child th{border-bottom:0}
+.pill{display:inline-block;font-family:var(--font-head);font-size:.74rem;font-weight:700;padding:.1rem .5rem;border-radius:999px;white-space:nowrap}
+.yes{background:var(--green-wash);color:var(--green)}
+.part{background:var(--amber-wash);color:var(--amber)}
+.no{background:var(--red-wash);color:var(--red)}
+.legend{font-size:.85rem;color:var(--fg-2);display:flex;flex-wrap:wrap;gap:.75rem}
+
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));gap:1rem}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:1.1rem 1.2rem;display:grid;gap:.5rem;align-content:start;min-width:0}
+.card .src{font-size:.82rem;color:var(--fg-2)}
+.card p{color:var(--fg)}
+.gap{background:var(--surface);border-color:transparent}
+
+.recs{display:grid;gap:.9rem}
+.rec{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr);gap:1rem;padding:1rem 0;border-top:1px solid var(--line)}
+.rec:first-child{border-top:0}
+.rec .where{font-family:var(--font-head);font-weight:700;color:var(--accent-text)}
+:root[data-theme="dark"] .rec .where{color:var(--teal-bright)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .rec .where{color:var(--teal-bright)}}
+.rec .where small{display:block;font-weight:500;color:var(--fg-2);font-size:.8rem;margin-top:.2rem}
+.rec ul{margin:0;padding-left:1.1rem;display:grid;gap:.35rem}
+.prio{font-size:.72rem}
+@media (max-width:640px){.rec{grid-template-columns:1fr;gap:.4rem}}
+
+/* Visual example: phone hero */
+.example{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.5rem;align-items:start}
+@media (max-width:780px){.example{grid-template-columns:1fr}}
+.phone{width:100%;max-width:22rem;margin:0 auto;border:10px solid #191919;border-radius:2rem;overflow:hidden;background:#fff;color:#191919;font-family:'Atkinson Hyperlegible',system-ui,sans-serif;position:relative;box-shadow:0 12px 32px rgba(17,17,17,.18)}
+.ph-top{background:#191919;color:#fff;font-size:.68rem;padding:.35rem .75rem;display:flex;justify-content:space-between}
+.ph-nav{display:flex;justify-content:space-between;align-items:center;padding:.6rem .8rem;border-bottom:1px solid #e7e7e7}
+.ph-logo{font-family:'Figtree',sans-serif;font-weight:800;color:#191919;font-size:.95rem}
+.ph-logo i{font-style:normal;color:#ec612a}
+.ph-burger{width:1.2rem;height:.8rem;border-top:2px solid #191919;border-bottom:2px solid #191919;position:relative}
+.ph-burger::after{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px solid #191919;transform:translateY(-50%)}
+.ph-hero{padding:1rem .9rem 1.1rem;background:linear-gradient(180deg,#fff2e3,#fff);display:grid;gap:.6rem}
+.ph-eyebrow{font-family:'Figtree',sans-serif;font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#ec612a}
+.ph-h1{font-family:'Figtree',sans-serif;font-weight:800;font-size:1.3rem;line-height:1.15;color:#111111}
+.ph-sub{font-size:.8rem;color:#524e4c;line-height:1.45}
+.ph-trust{display:flex;align-items:center;gap:.4rem;font-size:.72rem;color:#191919;background:#fff;border:1px solid #e7e7e7;border-radius:.5rem;padding:.4rem .55rem}
+.ph-stars{color:#f48643;letter-spacing:.05em}
+.ph-btn{display:block;text-align:center;font-family:'Figtree',sans-serif;font-weight:700;font-size:.85rem;padding:.65rem;border-radius:.625rem;background:#ec612a;color:#fff}
+.ph-btn.alt{background:#fff;color:#2a8a1c;border:1.5px solid #32a321}
+.ph-chips{display:flex;flex-wrap:wrap;gap:.3rem}
+.ph-chips span{font-size:.64rem;padding:.2rem .45rem;border-radius:999px;background:#e9f6e6;color:#2a8a1c;font-weight:700}
+.ph-pillars{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;padding:.2rem .9rem 4.2rem}
+.ph-pillars div{border:1px solid #e7e7e7;border-radius:.5rem;padding:.5rem;font-size:.68rem;line-height:1.3}
+.ph-pillars b{display:block;font-family:'Figtree',sans-serif;color:#191919;font-size:.72rem}
+.ph-pillars .uniq{border-color:#ec612a;background:#fff8f1}
+.ph-pillars .tag{display:inline-block;margin-top:.2rem;font-size:.58rem;color:#b8471a;font-weight:700}
+.ph-sticky{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:.4rem;padding:.55rem .6rem;background:#fff;border-top:1px solid #e7e7e7;box-shadow:0 -4px 12px rgba(17,17,17,.1)}
+.ph-sticky .ph-btn{font-size:.76rem;padding:.55rem}
+.ann{display:grid;gap:.7rem;list-style:none;margin:0;padding:0}
+.ann li{display:grid;grid-template-columns:1.6rem 1fr;gap:.6rem}
+.ann li b{font-family:var(--font-head)}
+.dot{width:1.6rem;height:1.6rem;border-radius:50%;background:var(--teal);color:#fff;font-family:var(--font-head);font-weight:800;font-size:.8rem;display:grid;place-items:center}
+
+.note{font-size:.9rem;color:var(--fg-2);border-left:3px solid var(--line-strong);padding-left:.9rem}
+code{font-size:.85em;background:var(--surface);padding:.05rem .3rem;border-radius:.25rem}
+</style>
+
+<header class="mast">
+  <div class="wrap">
+    <div class="eyebrow">Homepage redesign · Competitor review</div>
+    <h1>How five Jakarta physio sites sell, and where PhysioActive can win</h1>
+    <p>A look at physiomedicalclinic.com, nk-health.com, physiorehab.id, Kinesia (Ultra Wellness) and bebascedera.com, compared against the current PhysioActive Indonesia mockup.</p>
+    <div class="meta"><span>Reviewed 26 Nov 2026</span><span>5 competitor homepages</span><span>Recommendations mapped to Mockup.html</span></div>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+<section>
+  <div class="eyebrow">Short version</div>
+  <h2>Six moves for the mockup</h2>
+  <p class="lead">The mockup is already ahead of every competitor on booking flow, opening hours, insurance and language support. What it lacks are the proof points competitors lean on: a Google rating, named therapists, prices, absolute patient numbers and basic search markup.</p>
+  <ol class="moves">
+    <li><div><b>Put a Google rating with review count in the hero.</b><span>Only Bebas Cedera shows a rating, and it says "5/5" with no count. A real number like "4.9 ★ · 600+ ulasan Google" would be the strongest trust signal in this market.</span></div></li>
+    <li><div><b>Add a sticky mobile booking bar.</b><span>Bebas Cedera has a floating WhatsApp "Chat" button. The mockup has no fixed or sticky element at all, so on a phone the booking CTA scrolls away after the hero.</span></div></li>
+    <li><div><b>Show a "from" price for the 45-minute first session.</b><span>Physiorehab publishes full package pricing (Rp450.000 to Rp1.200.000 per session). Nobody else does. One starting price removes the biggest question people ask on WhatsApp.</span></div></li>
+    <li><div><b>Name and picture the therapists.</b><span>NK Health leads with its head physio's Melbourne degree, and Physiorehab names three therapists. Your testimonials already mention Kanza, Aby, Shofal and Simon, but the page never introduces them.</span></div></li>
+    <li><div><b>Lead with what only you offer: podiatry and hydrotherapy.</b><span>None of the five competitors mention podiatry, custom orthotics or a hydrotherapy pool. That is your clearest point of difference and should be visible above the fold.</span></div></li>
+    <li><div><b>Fix the SEO basics before launch.</b><span>The mockup has no meta description, no structured data and no images with alt text. Add a meta description, <code>MedicalClinic</code> schema for each of the 4 branches, and <code>FAQPage</code> schema for the FAQ you already wrote.</span></div></li>
+  </ol>
+</section>
+
+<section>
+  <div class="eyebrow">Side by side</div>
+  <h2>Competitor snapshot</h2>
+  <div class="tbl">
+  <table>
+    <thead><tr><th>Site</th><th>Hero message</th><th>Booking route</th><th>Trust shown</th><th>Pricing</th><th>Scale</th><th>SEO basics</th></tr></thead>
+    <tbody>
+      <tr class="pa"><th>PhysioActive<small>your mockup</small></th><td>"Bebas Bergerak Tanpa Nyeri" + Singapore network, since 2019</td><td><span class="pill yes">Best</span> In-page 3-step planner (branch, service, time, language) that hands off to WhatsApp</td><td>SG accreditation, surgeon endorsement, 6 text testimonials, insurance direct billing. No rating, no therapist profiles</td><td><span class="pill no">None</span></td><td>4 branches, "+235% visits"</td><td><span class="pill part">Partial</span> Good title, <code>lang="id"</code>. No meta description, schema or images</td></tr>
+      <tr><th>Physio Medical Clinic<small>physiomedicalclinic.com</small></th><td>"Welcome To Physio Medical Clinic", tagline "Get well. Move well. Live well."</td><td><span class="pill no">Weak</span> One "Book An Appointment" button below the hours, goes to a contact page</td><td>9,500+ patients, 6 partner logos (Admedika, Fullerton, BCA Prioritas). No reviews on page</td><td><span class="pill no">None</span></td><td>1 branch (Kebayoran Baru)</td><td><span class="pill part">Partial</span> English only, Wix, OG tags</td></tr>
+      <tr><th>NK Health<small>nk-health.com</small></th><td>"Klinik Fisioterapi Jakarta NK Health", since 2015, 100,000+ patients</td><td><span class="pill part">OK</span> WhatsApp call centre button, shown twice. Two different WA numbers on the page</td><td>Named head physio (Univ. of Melbourne, Tan Tock Seng). 4 YouTube video testimonials</td><td><span class="pill no">None</span></td><td>9 locations, 6 cities</td><td><span class="pill part">Partial</span> Keyword H1, 12 condition links to articles. OG locale wrong (en_US)</td></tr>
+      <tr><th>Physiorehab<small>physiorehab.id</small></th><td>"Klinik Fisioterapi Jakarta Terbaik"</td><td><span class="pill no">Weak</span> Every CTA, even "Pelajari Layanan", goes to a Linktree page</td><td>Named therapists + founder, celebrity and athlete testimonials, session video. Insurance claim contradicts FAQ</td><td><span class="pill yes">Full</span> 3 tiers × 4 package sizes</td><td>14 clinics, 20,000+ patients, 100,000+ sessions</td><td><span class="pill part">Partial</span> ID/EN switcher, long-form content, duplicate H2s</td></tr>
+      <tr><th>Kinesia<small>kinesia.ultrawellness.id</small></th><td>"Welcome to Kinesia Physio Solutions", generic recovery promise, English copy</td><td><span class="pill part">OK</span> Sticky nav with "Book Now", which opens WhatsApp offers: 20% off first clinic session, Rp200K off first home visit</td><td>Google reviews (masked names) + "View all on Google", 8 named physios (first names only), padel and tennis event partners</td><td><span class="pill part">Promo only</span> discounts, no base price</td><td>Clinic, home care, courtside at 3 padel venues</td><td><span class="pill part">Partial</span> <code>PhysicalTherapy</code> + <code>Blog</code> schema, all images have alt text. But content loads only with JavaScript, and <code>lang="en"</code> on mostly Indonesian content</td></tr>
+      <tr><th>Bebas Cedera<small>bebascedera.com</small></th><td>"Bebas Cedera, Bebas Bergerak Sesukanya"</td><td><span class="pill part">OK</span> "Konsultasi Gratis" form with branch picker, floating WhatsApp chat, ~12 CTAs</td><td>Trust bar (15,000+ patients, 20+ branches, 5/5 Google), 9 Google reviews, Fullerton logo</td><td><span class="pill no">None</span> (one price in a blog title)</td><td>20+ branches, several cities, homecare</td><td><span class="pill part">Partial</span> Condition-led service names, blog. H1 differs from title</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="legend"><span><span class="pill yes">Green</span> strong</span><span><span class="pill part">Amber</span> workable</span><span><span class="pill no">Red</span> missing or weak</span></div>
+</section>
+
+<section>
+  <div class="eyebrow">Borrow these</div>
+  <h2>Patterns worth borrowing</h2>
+  <div class="grid2">
+    <div class="card"><h3>A trust bar right under the headline</h3><p>Three numbers in one row: patients, branches, Google rating. It answers "are they legit?" before anyone scrolls. The mockup's "Standar Klinis" row does this, but with "+235%" where an absolute number would read stronger.</p><div class="src">Seen on Bebas Cedera, Physiorehab</div></div>
+    <div class="card"><h3>Services named by complaint</h3><p>People search "saraf kejepit", "nyeri punggung", "cedera lutut", not "terapi manual". Each condition links to its own page, which builds search traffic over time.</p><div class="src">Seen on NK Health (12 condition pages), Bebas Cedera</div></div>
+    <div class="card"><h3>Named clinicians with credentials</h3><p>A photo, a name, a degree and a specialty. NK Health puts its head physio's Melbourne degree and Singapore hospital experience right after the hero.</p><div class="src">Seen on NK Health, Physiorehab</div></div>
+    <div class="card"><h3>Transparent pricing</h3><p>Per-session and package prices by therapist seniority. It sets expectations and filters leads before they reach WhatsApp.</p><div class="src">Seen on Physiorehab</div></div>
+    <div class="card"><h3>Video proof</h3><p>Short clips of real sessions and patient stories. Video feels harder to fake than a written quote.</p><div class="src">Seen on NK Health (4 testimonials), Physiorehab (session video)</div></div>
+    <div class="card"><h3>A first-visit offer behind the booking button</h3><p>"Book Now" opens two choices, clinic or home care, each with an intro discount (20% off, or Rp200K off) and a pre-filled WhatsApp message. It lowers the barrier for a first try.</p><div class="src">Seen on Kinesia</div></div>
+    <div class="card"><h3>Showing up where active people play</h3><p>Kinesia runs physio courtside at three padel venues and lists the padel and tennis events it supports. Your mockup already names padel, pickleball and Hyrox as a growth driver, so this is worth matching.</p><div class="src">Seen on Kinesia, NK Health (branch inside a padel club)</div></div>
+    <div class="card"><h3>WhatsApp always one tap away</h3><p>A floating chat button with a pre-filled message. In Indonesia WhatsApp is the default booking channel, so it should never be more than a thumb away.</p><div class="src">Seen on Bebas Cedera, NK Health</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Openings</div>
+  <h2>Gaps PhysioActive can exploit</h2>
+  <div class="grid2">
+    <div class="card gap"><h3>Nobody has a real booking flow</h3><p>Competitors send people to a contact page, a Linktree or a bare WhatsApp chat. Your 3-step planner with branch, service, time slot and language is the best booking experience in the set. Keep it, and make it reachable from everywhere.</p></div>
+    <div class="card gap"><h3>Nobody mentions podiatry or hydrotherapy</h3><p>All five sell general physio and sports rehab. Custom orthotics, gait analysis and a warm-water pool at Hang Lekir are services they simply cannot match.</p></div>
+    <div class="card gap"><h3>Insurance is confusing everywhere else</h3><p>Physiorehab shows an insurer logo while its FAQ says there is no direct insurer partnership. Physio Medical Clinic shows logos with no explanation. A clear "Direct billing with these insurers" block with logos would stand out.</p></div>
+    <div class="card gap"><h3>Opening hours are missing</h3><p>Only Physio Medical Clinic lists hours. Your 07.00 to 21.00 weekday hours suit office workers, so say it near the top, as the mockup already does in the top bar.</p></div>
+    <div class="card gap"><h3>Language support is thin</h3><p>Physiorehab is the only one with an English version, and Physio Medical Clinic is English only. Consultation in four languages (ID, EN, Mandarin, Dutch) is unique for expat and Chinese-Indonesian patients.</p></div>
+    <div class="card gap"><h3>Lots of sloppy copy</h3><p>Typos, inconsistent branch counts, two WhatsApp numbers on one page, and unsourced "terbaik" or "nomor #1" claims. A clean, consistent, evidence-backed page reads as more professional by contrast.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Visual example</div>
+  <h2>What the mobile hero could look like</h2>
+  <p>A sketch of the first phone screen in PhysioActive's brand orange, cream and charcoal, combining the trust bar, the podiatry and hydrotherapy differentiators and a sticky booking bar. Rating and price figures are placeholders until you confirm the real ones.</p>
+  <div class="example">
+    <div class="phone" role="img" aria-label="Phone mockup of a redesigned PhysioActive hero with rating, two CTAs, four service pillars and a sticky booking bar">
+      <div class="ph-top"><span>Sen–Jum 07.00–21.00</span><span>4 cabang Jakarta</span></div>
+      <div class="ph-nav"><span class="ph-logo">Physio<i>Active</i></span><span class="ph-burger"></span></div>
+      <div class="ph-hero">
+        <div class="ph-eyebrow">Fisioterapi &amp; Podiatri · Jakarta</div>
+        <div class="ph-h1">Bebas Bergerak Tanpa Nyeri</div>
+        <div class="ph-sub">Sesi satu-satu 45 menit dengan terapis terlatih internasional. Jaringan PhysioActive Singapura sejak 2019.</div>
+        <div class="ph-trust"><span class="ph-stars">★★★★★</span><b>4.9</b><span>· 600+ ulasan Google</span></div>
+        <div class="ph-chips"><span>Tanpa rujukan</span><span>Direct billing asuransi</span><span>ID · EN · 中文 · NL</span></div>
+        <span class="ph-btn">Buat Janji · mulai Rp xxx.000</span>
+        <span class="ph-btn alt">Chat WhatsApp</span>
+      </div>
+      <div class="ph-pillars">
+        <div><b>Fisioterapi &amp; Nyeri</b>Punggung, leher, pasca operasi</div>
+        <div><b>Sports Fisio</b>Lari, padel, golf, Hyrox</div>
+        <div class="uniq"><b>Podiatri &amp; Kaki</b>Orthotics kustom<span class="tag">Hanya di PhysioActive</span></div>
+        <div class="uniq"><b>Hidroterapi</b>Kolam air hangat<span class="tag">Hanya di PhysioActive</span></div>
+      </div>
+      <div class="ph-sticky"><span class="ph-btn">Buat Janji</span><span class="ph-btn alt">WhatsApp</span></div>
+    </div>
+    <ol class="ann">
+      <li><span class="dot">1</span><div><b>Short H1, keyword in the eyebrow.</b> The mockup's H1 is 15 words. On a phone, a 4-word promise plus a keyword eyebrow reads faster. Keep the full keyword phrase in the title tag and meta description.</div></li>
+      <li><span class="dot">2</span><div><b>Rating with a review count.</b> Pull the real figure from your Google Business profiles. A count makes it believable, which is what Bebas Cedera's "5/5" lacks.</div></li>
+      <li><span class="dot">3</span><div><b>Three reassurance chips.</b> The mockup already has these three facts under the CTAs. They work better as compact chips above the button.</div></li>
+      <li><span class="dot">4</span><div><b>Price on the button.</b> "Mulai Rp xxx.000" answers the first question without a WhatsApp round trip.</div></li>
+      <li><span class="dot">5</span><div><b>Differentiators tagged.</b> Podiatry and hydrotherapy carry a small "only at PhysioActive" tag, since no competitor offers them.</div></li>
+      <li><span class="dot">6</span><div><b>Sticky bar.</b> Booking and WhatsApp stay pinned at the bottom of the screen on every section.</div></li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Section by section</div>
+  <h2>Recommendations for Mockup.html</h2>
+  <div class="recs">
+    <div class="rec"><div class="where">Colors<small>whole page</small></div><ul>
+      <li><span class="pill no prio">Must</span> Recolor the mockup to the brand palette. Mockup.html currently uses navy (#1f4e78) and teal (#0f7c8a), but the brand is orange (#ec612a, #f48643, #fe7b31) with cream (#fff2e3, #feefe5), charcoal (#191919) and green (#32a321).</li>
+      <li><span class="pill part prio">Should</span> Use the deep orange #ec612a for buttons with bold white text, and a darker orange such as #b8471a for small text links so they stay readable. Keep green for WhatsApp and success states.</li>
+    </ul></div>
+    <div class="rec"><div class="where">Page head<small>SEO</small></div><ul>
+      <li><span class="pill no prio">Must</span> Add a meta description of about 150 characters, e.g. "Fisioterapi &amp; podiatri di 4 klinik Jakarta. Sesi 1-on-1 45 menit, tanpa rujukan, direct billing asuransi. Buka 07.00–21.00."</li>
+      <li><span class="pill no prio">Must</span> Add JSON-LD: <code>MedicalClinic</code> (or <code>Physiotherapy</code>) for each branch with address, hours, phone and geo, plus <code>FAQPage</code> for the 5 FAQs.</li>
+      <li><span class="pill part prio">Should</span> Add Open Graph tags and a share image. Every competitor has them.</li>
+      <li><span class="pill part prio">Should</span> Plan an English version with <code>hreflang</code>, since you already sell 4-language consultations.</li>
+    </ul></div>
+    <div class="rec"><div class="where">Hero<small>first screen</small></div><ul>
+      <li><span class="pill no prio">Must</span> Add Google rating and review count next to the CTAs.</li>
+      <li><span class="pill part prio">Should</span> Shorten the H1 for mobile and move the long paragraph below the CTAs.</li>
+      <li><span class="pill part prio">Should</span> Add a real photo of a session or the Hang Lekir pool. The mockup has no images, while every competitor uses real clinic photos.</li>
+    </ul></div>
+    <div class="rec"><div class="where">Standar Klinis stats<small>trust bar</small></div><ul>
+      <li><span class="pill no prio">Must</span> Replace "+235% kunjungan kumulatif" with an absolute number (patients or sessions). Next to competitors' 15,000+ and 100,000+, a percentage reads as small.</li>
+      <li><span class="pill part prio">Should</span> Make the rating one of the four tiles.</li>
+    </ul></div>
+    <div class="rec"><div class="where">4 Pilar &amp; conditions<small>services</small></div><ul>
+      <li><span class="pill part prio">Should</span> Link each condition chip (Back Pain, Plantar Fasciitis…) to its own page, as NK Health does. These become search landing pages.</li>
+      <li><span class="pill part prio">Should</span> Use Indonesian condition names people search for, such as "saraf kejepit" next to "herniated disc" and "nyeri tumit" next to "plantar fasciitis".</li>
+      <li><span class="pill yes prio">Keep</span> The 4-pillar grouping. It is clearer than Physiorehab's three overlapping service lists.</li>
+    </ul></div>
+    <div class="rec"><div class="where">Booking planner<small>3 steps</small></div><ul>
+      <li><span class="pill yes prio">Keep</span> This is your strongest asset versus all five competitors.</li>
+      <li><span class="pill no prio">Must</span> Add a sticky mobile bar (Buat Janji + WhatsApp) that jumps to the planner.</li>
+      <li><span class="pill part prio">Should</span> Show the session price in the "Ringkasan" summary card.</li>
+      <li><span class="pill part prio">Should</span> Use one WhatsApp number everywhere. NK Health shows two, which looks careless.</li>
+    </ul></div>
+    <div class="rec"><div class="where">Mengapa Memilih<small>credibility</small></div><ul>
+      <li><span class="pill no prio">Must</span> Add a therapist strip with photo, name, specialty and qualification. Start with the therapists already named in testimonials.</li>
+      <li><span class="pill part prio">Should</span> Show insurer logos under "Layanan Ramah Asuransi" and say plainly which ones are direct billing.</li>
+      <li><span class="pill part prio">Should</span> Convert the S$2,700 saving to rupiah, or frame it as a Singapore study figure in the headline. A Singapore-dollar number may confuse Jakarta readers.</li>
+    </ul></div>
+    <div class="rec"><div class="where">Testimonials<small>social proof</small></div><ul>
+      <li><span class="pill part prio">Should</span> Mark them as Google reviews with stars and a link to the profile, as Bebas Cedera does.</li>
+      <li><span class="pill part prio">Could</span> Add one or two short video stories, such as the hydrotherapy patients.</li>
+    </ul></div>
+    <div class="rec"><div class="where">Pricing<small>new section</small></div><ul>
+      <li><span class="pill part prio">Should</span> Add at least first-session and follow-up prices, and package prices if you offer them. Only Physiorehab does this today.</li>
+    </ul></div>
+    <div class="rec"><div class="where">Footer &amp; locations<small>local SEO</small></div><ul>
+      <li><span class="pill part prio">Should</span> Give each branch its full address, Google Maps link and phone. Use links rather than embedded maps to keep the page fast on mobile, since NK Health's 3 map embeds and 4 videos make its page heavy.</li>
+      <li><span class="pill part prio">Could</span> State whether you offer home visits. Kinesia and Bebas Cedera do, Physiorehab explicitly doesn't.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Method</div>
+  <h2>How this was checked</h2>
+  <p class="note">Each homepage was read on 26 Nov 2026 as text and page metadata, not as a rendered screenshot. That means competitor colors, floating buttons and exact mobile layouts were not visually confirmed. Kinesia's homepage loads its content with JavaScript, so it was rendered in a real browser on a second pass to read its sections, links and schema. Structured data could not be confirmed present or absent on the competitor sites. Claims about the mockup come from the file itself.</p>
+</section>
+
+</div>
+</main>
