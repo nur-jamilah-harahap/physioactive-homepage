@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Mockup Homepage PhysioActive Indonesia</title>
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --card: #ffffff;
+      --ink: #1d2733;
+      --muted: #5b6776;
+      --line: #dde2e8;
+      --accent: #1f6f8b;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #14181d;
+        --card: #1c2229;
+        --ink: #e9edf1;
+        --muted: #9aa6b4;
+        --line: #2c353f;
+        --accent: #6cc0dc;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 16px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+    }
+    main { max-width: 640px; margin: 0 auto; }
+    h1 { font-size: 1.5rem; margin: 0 0 4px; }
+    p.sub { margin: 0 0 24px; color: var(--muted); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+    }
+    h2 { font-size: 1rem; margin: 0 0 4px; }
+    .card p { margin: 0 0 12px; color: var(--muted); font-size: 0.9rem; }
+    .links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .links a {
+      display: inline-block;
+      padding: 8px 16px;
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .links a:hover, .links a:focus-visible {
+      background: var(--accent);
+      color: var(--card);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Mockup Homepage PhysioActive Indonesia</h1>
+    <p class="sub">Pilih versi yang ingin dilihat.</p>
+
+    <section class="card">
+      <h2>Lebar 2K</h2>
+      <p>Tampilan layar lebar.</p>
+      <div class="links">
+        <a href="physioactive-home-2k-id.html">Bahasa Indonesia</a>
+        <a href="physioactive-home-2k-en.html">English</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Lebar 700</h2>
+      <p>Tampilan layar sempit.</p>
+      <div class="links">
+        <a href="physioactive-home-700-id.html">Bahasa Indonesia</a>
+        <a href="physioactive-home-700-en.html">English</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
